@@ -1,0 +1,714 @@
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 1s ease-out forwards;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.hero-img {
+  animation: float 3s ease-in-out infinite;
+}
+.nav-link {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background-color: #2563eb; /* أزرق */
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+/* Hover Shadow for Hero H1 */
+.hero-title {
+  transition: all 0.3s ease;
+}
+.hero-title:hover {
+  text-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* للـ dark mode */
+.dark .hero-title:hover {
+  text-shadow: 4px 4px 15px rgba(255, 255, 255, 0.5);
+}
+.button-hover {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.button-hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-25deg);
+  transition: all 0.5s ease;
+}
+
+.button-hover:hover::after {
+  left: 125%;
+}
+.nav-linka{
+    display: flex ;
+    justify-content: space-evenly;
+    margin-left: 4rem;
+}
+.logo {
+  transition: all 0.3s ease;
+}
+.logo:hover {
+  text-shadow:
+    0 0 5px #2563eb,
+    0 0 10px #2563eb,
+    0 0 20px #2563eb,
+    0 0 30px #2563eb;
+  color: #2563eb;
+}
+.logo /* Logo Floating + Hover Glow */
+.logo {
+  display: inline-block;
+  transition: all 0.3s ease;
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+.logo:hover {
+  text-shadow:
+    0 0 5px #2563eb,
+    0 0 10px #2563eb,
+    0 0 20px #2563eb,
+    0 0 30px #2563eb;
+  color: #a3bbf0;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+/* Mobile image dark -> light on hover */
+.mobile-img {
+  filter: brightness(0.4) grayscale(20%);
+  transition: all 0.5s ease;
+}
+
+.mobile-img:hover {
+  filter: brightness(1) grayscale(0);
+}
+img, section, header, div {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    filter 0.4s ease;
+}
+/* Toggle base */
+.theme-toggle {
+  cursor: pointer;
+}
+.toggle-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .5s ease;
+}
+
+/* Icons */
+.toggle-icon svg {
+  position: absolute;
+  transition: all .5s ease;
+}
+
+/* Sun */
+.sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+  filter: drop-shadow(0 0 10px #FDB813);
+}
+
+/* Moon */
+.moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0);
+}
+
+/* Dark mode switch */
+.dark .sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0);
+}
+.dark .moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+  filter: drop-shadow(0 0 10px rgba(255,255,255,.4));
+}
+
+/* Ripple effect */
+.ripple::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(59,130,246,.3);
+  border-radius: 50%;
+  transition: width .4s ease, height .4s ease, opacity .6s;
+  opacity: 0;
+}
+.ripple:active::after {
+  width: 120%;
+  height: 120%;
+  opacity: 1;
+}
+ .cards {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 6px;
+  align-items: stretch;
+}
+
+/* card layout */
+ .cards .card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 400ms ease, filter 400ms ease, box-shadow 400ms ease;
+  will-change: transform, filter;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+}
+
+/* colours (adjust as desired) */
+
+
+/* text sizing helpers inside cards */
+ .cards .tip { font-size: 1rem; font-weight: 700; margin: 0; }
+ .cards .second-text { font-size: 0.88rem; margin: 0.12rem 0 0 0; opacity: 0.95; }
+
+/* hovered card scales up */
+ .cards .card:hover {
+  transform: scale(1.06);
+  box-shadow: 0 14px 30px rgba(2,6,23,0.12);
+}
+
+/* when hovering the cards container, non-hovered cards blur and shrink */
+ .cards:hover > .card:not(:hover) {
+  filter: blur(6px) saturate(0.95);
+  transform: scale(0.96);
+  opacity: 0.92;
+}
+.khaled{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.khaled1{
+  position: relative;
+  padding: 6rem;
+  border: 2px solid #3b82f6;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+.btn-khaled{
+  border-radius: 9px;
+  animation: move 1s ease-in-out infinite alternate;
+  margin-top: 3rem;
+    padding: 12px 28px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  background: linear-gradient(
+    90deg,
+    #b213be,
+    #3b82f6,
+    #18f976,
+    #2563eb
+  );
+  background-size: 300% 100%;
+  transition: 0.3s ease;
+}
+
+
+
+
+
+.btn-khaled:hover {
+  animation: gradientMove 1.8s linear infinite alternate;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+
+@keyframes move{
+  from{
+    transform: translateY(-3px);
+  }
+  to{
+    transform: translateY(3px);
+  }
+}
+.khaled1:hover{
+  box-shadow: 
+    0 15px 40px rgba(59,130,246,0.4),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+  transform: translateY(-8px) scale(1.04);
+}
+.khaled1 h3{
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.khaled1 ul{
+  line-height: 1.8;
+  word-spacing: normal;
+}
+
+.khaled1 li{
+  display: flex;
+  align-items: center;
+}
+.khaled1::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(59,130,246,0.15),
+    rgba(24,249,118,0.15),
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  transition: 0.8s ease;
+}
+
+.khaled1:hover::before{
+  transform: translateX(100%);
+}
+.bubble{
+  position: absolute;
+  bottom: -20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float 6s linear infinite;
+}
+
+.bubble:nth-child(1){
+  left: 20%;
+  background: rgba(59,130,246,0.5);
+  animation-duration: 5s;
+}
+
+.bubble:nth-child(2){
+  left: 50%;
+  background: rgba(24,249,118,0.5);
+  animation-duration: 7s;
+}
+
+.bubble:nth-child(3){
+  left: 80%;
+  background: rgba(178,19,190,0.5);
+  animation-duration: 6s;
+}
+@keyframes float{
+  from{
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  to{
+    transform: translateY(-140%) scale(1.4);
+    opacity: 1;
+  }
+}
+.bubble{
+  animation-play-state: paused;
+}
+
+.khaled1:hover .bubble{
+  animation-play-state: running;
+}
+.hero{
+  position: relative;
+  overflow: hidden;
+}
+
+.hero img{
+  position: relative;
+  /* transform: none !important; */
+}
+.hero img{
+  /* animation: none; */
+}
+.khaled1:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px rgba(59,130,246,0.4);
+}
+.khaled1::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(59,130,246,0.2),
+    rgba(24,249,118,0.2),
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: 0.9s ease;
+}
+
+.khaled1:hover::before{
+  transform: translateX(100%);
+}
+
+.hero-section {
+  position: relative;
+  overflow: hidden; /* يمنع الصورة من "الطيران" خارج القسم */
+  max-height: 700px; /* أقصى ارتفاع للسكشن */
+}
+
+.hero-img {
+  animation: float 4s ease-in-out infinite !important;
+  transform: translateY(0); /* البداية ثابتة */
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); } /* الحركة صغيرة وسلسة */
+}
+
+.khaled1::before{
+  content: "";
+  position: absolute;
+  inset: -150%;
+  background: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(59,130,246,0.25),
+    rgba(24,249,118,0.25),
+    transparent 65%
+  );
+  transform: rotate(0deg);
+  opacity: 0;
+}
+.khaled1:hover::before{
+  opacity: 1;
+  animation: sweep 2.5s linear infinite;
+}
+@keyframes sweep{
+  0%{
+    transform: translateX(-50%) rotate(0deg);
+  }
+  100%{
+    transform: translateX(50%) rotate(0deg);
+  }
+}
+.khaled1:hover{
+  box-shadow: 0 20px 45px rgba(59,130,246,0.45);
+}
+.hero-section{
+  position: relative;
+  overflow: hidden;
+  max-height: 100vh;   /* يمنع التمدد */
+}
+.hero-section img{
+  width: 100%;
+  max-width: 520px;      /* عدّل الرقم حسب التصميم */
+  height: 550px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+.btn-khaled {
+  border-radius:10px;
+  padding:12px 28px;
+  color:white;
+  font-weight:600;
+  background: linear-gradient(90deg,#b213be,#3b82f6,#18f976,#2563eb);
+  background-size:300% 100%;
+  animation: move 2s ease-in-out infinite alternate; /* يهتز بشكل سلس */
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* pseudo-element للـ hover gradient */
+.btn-khaled::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg,#b213be,#3b82f6,#18f976,#2563eb);
+  background-size:300% 100%;
+  z-index:-1;
+  transform: translateX(-100%);
+  transition: transform 1.8s linear;
+}
+
+.btn-khaled:hover::before {
+  transform: translateX(100%);
+}
+
+/* النص فوق pseudo element */
+
+.khaled1 {
+  position: relative;
+  padding: 3rem 2rem;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2), 0 6px 15px rgba(0,0,0,0.15);
+  background: linear-gradient(120deg, #b213be, #3b82f6, #3aa391, #2563eb);
+  background-size: 300% 300%;
+  animation: gradientFlow 8s ease infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* حركة خلفية متدرجة هادئة */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* خطوط شفافة تتحرك */
+.khaled1::before {
+  content: "";
+  position: absolute;
+  inset:0;
+  background: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent);
+  background-size: 50px 50px;
+  pointer-events: none;
+  animation: patternMove 15s linear infinite;
+}
+
+@keyframes patternMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* نصوص الكارد */
+.khaled1 h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.4);
+}
+
+.khaled1 ul {
+  line-height: 1.8;
+}
+
+.khaled1 li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* زرار داخلي */
+.btn-khaled {
+  display: inline-block;
+  padding: 10px 24px;
+  margin-top: 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  color: white;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn-khaled:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.2);
+}
+.khaled1-wrapper {
+  position: relative;
+  width: 300px;
+  margin: 2rem auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== الكارد الوهمية ===== */
+.fake-card {
+  position: absolute;
+  inset: 0;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(5px);
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  z-index: 2;
+}
+
+/* ===== الكارد الأصلية ===== */
+.real-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg,#b213be,#3b82f6,#18f976,#2563eb);
+  background-size: 300% 300%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.9) translateY(20px);
+  transition: all 0.5s ease;
+  z-index: 1;
+}
+
+/* ===== Hover Effect ===== */
+.khaled1-wrapper:hover .fake-card {
+  opacity: 0;
+  transform: scale(1.1);
+}
+
+.khaled1-wrapper:hover .real-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  animation: gradientFlow 8s ease infinite;
+}
+
+/* ===== أنيميشن الخلفية للكارد الأصلي ===== */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== نصوص الكارد ===== */
+.khaled1-wrapper h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.4);
+}
+
+.khaled1-wrapper ul {
+  line-height: 1.8;
+  padding-left: 0;
+  list-style: none;
+}
+
+.khaled1-wrapper li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== زرار داخل الكارد ===== */
+.btn-khaled {
+  margin-top: 1.5rem;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: white;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-khaled:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.2);
+}
+
+
+/* ===== Grid الكاردس (Responsive) ===== */
+.khaled {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* ===== Hover effects للـ كاردس ===== */
+.khaled1 {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.khaled1:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 45px rgba(59,130,246,0.45);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .khaled {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .khaled {
+    grid-template-columns: 1fr;
+  }
+}
